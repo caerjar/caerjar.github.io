@@ -8,6 +8,7 @@ Static pages, no build, no script. Shared styles in `assets/site.css`; favicon i
 |---|---|---|
 | Home | `index.html` | Introduction and mission, what we do (Build, Advise, Teach), four featured works (Specsmith, daimon, caer-stack, Earshot), how we work, get in touch (email) |
 | What we do | `offerings/index.html` | Four engagements (anchors #build, #advise, #infrastructure, #teach): who it is for, possible deliverables, related work; rates and scope |
+| Guides | `guides/<slug>/` | Hand-written how-to pages, linked from Teach on the home page and What we do. `local-model/`: opencode with a local model through Ollama (checked 2026-11-12) |
 | Work pages | `work/<slug>/` | One page per work, built by tools/build.py. No Work index: the home page features four works; the others are linked from What we do |
 
 Style: the "Notebook" direction, after Ink & Switch (inkandswitch.com): Newsreader serif, IBM Plex Sans
@@ -28,6 +29,8 @@ Copy source: `~/caerjar/drafts/website-and-tenor-2027/caerjar-website.md` (2026-
 
 House rules from eonmeridian.github.io apply: no em-dashes, no machine-intelligence vocabulary or
 vendor names, no real name. Exception (Eon, 2026-11-05): this site names "AI agent workflows" as an area of work.
+Exception (Eon, 2026-11-12): pages under `guides/` may name the tools they set up (opencode, Ollama, model names);
+the em-dash and real-name rules still apply.
 
 ## Preview
 

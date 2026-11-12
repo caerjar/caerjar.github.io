@@ -146,3 +146,21 @@ header nav a{white-space:nowrap}
 
 .featured{grid-template-columns:repeat(2,1fr)}
 @media (max-width:860px){.featured{grid-template-columns:1fr}}
+
+/* guides (guides/<slug>/) */
+.guide .prose{margin-top:8px}
+.guide pre{margin-top:12px;padding:14px 16px;background:var(--field);border:1px solid var(--rule);border-radius:6px;overflow-x:auto;font-size:15px;line-height:1.5}
+.guide pre code{font-size:inherit}
+.guide .table{margin-top:14px;overflow-x:auto}
+.guide table{border-collapse:collapse;width:100%;font-size:17px}
+.guide th{font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule)}
+.guide td{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.guide td code{white-space:nowrap}
+.guide .prose ol + p,.guide .prose ul + p,.guide .table + p,.guide .prose p + ul,.guide .prose p + ol{margin-top:14px}
+.guide .stack td code{white-space:normal}
+@media (max-width:640px){
+  .guide .stack thead{display:none}
+  .guide .stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}
+  .guide .stack td{display:block;border:0;padding:2px 0}
+  .guide .stack td:first-child{font-weight:600}
+}
