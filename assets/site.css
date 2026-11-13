@@ -167,3 +167,4 @@ header nav a{white-space:nowrap}
 .guide .aside{margin-top:14px;padding:18px 20px;border:1px solid var(--rule);border-radius:6px;background:var(--field)}
 .guide .aside p + ol,.guide .aside ol + p{margin-top:12px}
 .guide .aside pre{background:var(--bg)}
+.guide .prose h3{font-weight:500;font-size:20px;margin:26px 0 6px}

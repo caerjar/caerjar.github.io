@@ -91,6 +91,42 @@
 <p>To undo it, move <code>opencode.json</code> to the Trash and reopen opencode.</p>
 </div>
 
+<h2 id="network">Check that nothing leaves your Mac</h2>
+<p>Everything above relies on opencode and Ollama following their own settings. These three steps let you check it, or enforce it from outside both apps. Your Mac's built-in firewall (System Settings, Network, Firewall) only blocks connections coming in, and both apps already refuse those, so it doesn't help here.</p>
+
+<h3>1. Turn off Wi-Fi and try it</h3>
+<p>The simplest check, and it needs nothing installed.</p>
+<ol>
+  <li>Open Ollama and opencode, and select your model under Ollama.</li>
+  <li>Turn off Wi-Fi from the menu bar (and unplug the network cable, if you use one).</li>
+  <li>Ask opencode a question about your project.</li>
+</ol>
+<p>If it answers, the model is running on your Mac. If it fails, check that the selected model is under Ollama. Turn Wi-Fi back on when you're done.</p>
+
+<h3>2. Turn off Ollama's cloud features</h3>
+<p>Ollama can run in a local-only mode with its cloud models and web search switched off, so nothing can be sent to Ollama's servers, even by mistake. It takes one small file, made the same way as <a href="#settings-file">the opencode settings file</a>.</p>
+<div class="aside">
+<ol>
+  <li>Open TextEdit. Choose Format, then Make Plain Text.</li>
+  <li>Paste this in:
+<pre><code>{ "disable_ollama_cloud": true }</code></pre></li>
+  <li>Choose File, then Save. Name it <code>server.json</code>. Press Shift-Command-G, type <code>~/.ollama</code>, and press Return to save it in that folder. If TextEdit offers to add <code>.txt</code>, choose to keep <code>.json</code>. If a <code>server.json</code> is already there, add the line to it instead of replacing it.</li>
+  <li>Quit Ollama and open it again.</li>
+</ol>
+<p>Your downloaded models keep working. To undo it, move <code>server.json</code> to the Trash and reopen Ollama.</p>
+</div>
+
+<h3>3. Watch outgoing connections with LuLu (optional)</h3>
+<p>For people who want proof. <a href="https://objective-see.org/products/lulu.html">LuLu</a> is a free, open-source firewall for outgoing connections from Objective-See. It works outside opencode, so it also catches commands the assistant runs and anything a plugin does. The cost is that it asks about apps you haven't decided on yet, so expect a few questions in the first days.</p>
+<ol>
+  <li>Download LuLu from <a href="https://objective-see.org/products/lulu.html">objective-see.org/products/lulu.html</a>, open the file, and drag LuLu into Applications.</li>
+  <li>Open LuLu. It asks you to approve it in System Settings: click Open System Settings, turn LuLu on, enter your password, and click Allow.</li>
+  <li>During setup it offers to allow Apple programs and the programs already installed. That's a sensible choice, but it includes opencode and Ollama, so do the next step too.</li>
+  <li>In LuLu's rules, set opencode to block, applied to opencode and the programs it starts. Turn on LuLu's option to allow traffic that stays on your Mac, since opencode reaches Ollama that way.</li>
+  <li>Leave Ollama allowed, so it can download models and updates.</li>
+</ol>
+<p>When a new program tries to connect, LuLu shows a window with Allow and Block. If it names something you didn't expect while the assistant is working, block it. To remove LuLu, use Uninstall in its menu bar menu.</p>
+
 <h2>If something goes wrong</h2>
 <div class="table">
 <table class="stack">
@@ -99,6 +135,8 @@
     <tr><td>After adding the settings file, opencode shows an error or won't start</td><td>The file has a typo, often curly quotes in place of straight ones. Move it to the Trash, then try again, pasting rather than typing.</td></tr>
     <tr><td>opencode asks permission for every change</td><td>That is the settings file working. Read what it wants to do before you approve it.</td></tr>
     <tr><td>Your model disappeared from the model menu after adding the file</td><td>Check that Ollama is open, and that the model name in the file matches the one in Ollama exactly.</td></tr>
+    <tr><td>opencode stops answering after you block it in LuLu</td><td>Its connection to Ollama is being blocked. Turn on LuLu's option to allow traffic that stays on your Mac, or remove the opencode rule.</td></tr>
+    <tr><td>With Wi-Fi off, opencode won't answer at all</td><td>Check that the selected model is under Ollama and that Ollama is open. If both are right, write to us at the address below.</td></tr>
     <tr><td>The assistant wants to open a web page you didn't mention</td><td>Decline unless you know why. A file in the project may have told it to.</td></tr>
   </tbody>
 </table>
@@ -107,7 +145,8 @@
 <h2>Sources</h2>
 <ul class="sources">
   <li>opencode: <a href="https://opencode.ai/docs/permissions/">permissions</a> (what is allowed by default, the <code>.env</code> rule, files outside the project), <a href="https://opencode.ai/docs/policies/">policies</a> (allowing only some providers), <a href="https://opencode.ai/docs/config/">config</a> (where the settings file goes, default model, updates), <a href="https://opencode.ai/docs/websearch/">web search</a>, <a href="https://opencode.ai/docs/tools/">tools</a> (web fetch), <a href="https://opencode.ai/docs/cli/web/">web access</a> (password, localhost only), <a href="https://opencode.ai/terminal">product page</a> (says commands wait for permission).</li>
-  <li>Ollama: <a href="https://docs.ollama.com/faq">FAQ</a> (listens only on your Mac, automatic updates, local-only mode), <a href="https://docs.ollama.com/cloud">cloud models</a> (need an account), <a href="https://ollama.com/privacy">privacy</a> (local prompts aren't seen).</li>
+  <li>Ollama: <a href="https://docs.ollama.com/faq">FAQ</a> (listens only on your Mac, automatic updates, turning off cloud features with <code>server.json</code>), <a href="https://docs.ollama.com/cloud">cloud models</a> (need an account), <a href="https://ollama.com/privacy">privacy</a> (local prompts aren't seen).</li>
+  <li>LuLu: <a href="https://objective-see.org/products/lulu.html">product page</a> (free and open source, macOS 10.15 or newer, install and approval, alerts, uninstall) and <a href="https://github.com/objective-see/LuLu/releases">release notes</a> (allowing traffic that stays on your Mac, rules that cover the programs an app starts).</li>
 </ul>
 <p><a href="../">Back to the setup guide</a>. Questions? <a href="mailto:hi@caerjar.com">hi@caerjar.com</a></p>
 </div>
