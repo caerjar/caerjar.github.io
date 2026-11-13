@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Keep your local coding assistant safe · Caerjar</title>
+<meta name="description" content="What the opencode app and Ollama already protect on your Mac, what they don't by default, and how to close the gaps without the Terminal." />
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..600&family=IBM+Plex+Sans:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../../assets/site.css" />
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="../../../"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="9"/><circle cx="11" cy="11" r="3" fill="currentColor"/></svg>Caerjar</a>
+  <nav aria-label="Pages"><a href="../../../offerings/">What we do</a><a href="../../../#selected-work">Selected work</a><a href="../../../#write">Get in touch</a></nav>
+</header>
+
+<main class="work guide">
+<div class="col">
+  <p class="small"><a href="../">Run a coding assistant on your own Mac</a>, part 2</p>
+  <h1>Keep your local coding assistant safe</h1>
+  <p class="lede">A local model keeps what you type on your Mac. It doesn't stop the assistant from changing files, running commands or reaching the internet on its own. This page covers what is already protected, what isn't, and what to do about it.</p>
+  <p class="small">Checked 13 November 2026, for the opencode app (version 2) and the Ollama app on a Mac.</p>
+</div>
+
+<div class="prose col">
+<h2>Already protected</h2>
+<ul>
+  <li><b>Your prompts stay on your Mac</b> while you use a local model. Ollama states that it doesn't see your prompts or data when you run models locally.</li>
+  <li><b>Other devices can't reach Ollama.</b> It only accepts connections from your own Mac.</li>
+  <li><b>opencode asks before reading password files</b> named <code>.env</code>.</li>
+  <li><b>opencode's own web access is password-protected</b> and only accepts connections from your own Mac.</li>
+</ul>
+
+<h2>Not protected by default</h2>
+<ul>
+  <li><b>opencode changes files and runs commands without asking.</b> Its settings documentation says every action is allowed unless you change that. (Its product page says commands wait for your permission; until you have seen it ask, assume it won't.)</li>
+  <li><b>It can read and change files outside your project folder</b> without asking.</li>
+  <li><b>It can fetch web pages</b>, whichever model you use. The page is fetched by the app, not the model, so a local model doesn't prevent it.</li>
+  <li><b>It can switch to a model in the cloud</b> if one is selected or if no default is set. What you type then goes over the internet.</li>
+</ul>
+
+<h2>What to do</h2>
+<p>In order of how much each one protects.</p>
+<ol>
+  <li><b>Work on a copy of your project.</b> Duplicate the folder in Finder before each session, or use Git. This is what lets you undo a change you didn't want, whatever else goes wrong.</li>
+  <li><b>Check the model before you type.</b> Open the model menu in opencode and make sure the selected model is under Ollama. Anything else may be a cloud model.</li>
+  <li><b>Don't sign in to Ollama.</b> Ollama's cloud models send your prompts to Ollama's servers and need an Ollama account. Staying signed out means they can't be used by accident.</li>
+  <li><b>Keep passwords and keys out of the project folder.</b> opencode asks before reading <code>.env</code> files, but nothing else. A key in a notes file or a settings file is readable without asking.</li>
+  <li><b>Be careful with projects you didn't write.</b> Files and web pages can contain text written to give the assistant instructions. In a project you downloaded, ask questions only: don't let it change files or run commands until you have read what it plans to do.</li>
+  <li><b>Download only from the official sites</b>, <a href="https://ollama.com/download/mac">ollama.com</a> and <a href="https://opencode.ai/desktop">opencode.ai</a>, and install updates when they arrive. Ollama downloads updates on its own; opencode tells you when one is ready.</li>
+  <li><b>Add plugins and connections to other services only from sources you trust.</b> They run with the same access to your Mac as you have.</li>
+  <li><b>Don't turn on remote access you don't need.</b> Leave Ollama's network settings as they are, and don't send anyone a pairing link from opencode. Both are off by default.</li>
+</ol>
+
+<h2>Check before each session</h2>
+<ul>
+  <li>Ollama is open, and the model selected in opencode is under Ollama.</li>
+  <li>You are working on a copy.</li>
+  <li>There are no passwords or keys in the folder.</li>
+  <li>If the project isn't yours, you're asking questions only.</li>
+</ul>
+
+<h2 id="settings-file">Make opencode ask first</h2>
+<div class="aside">
+<p><b>If you are comfortable creating a text file.</b> opencode's app doesn't have a switch for these yet, but one small settings file makes it ask before it changes a file, runs a command, opens a web page or touches anything outside your project. It also allows only Ollama's models, so it can't switch to the cloud, makes your local model the default, and turns off web search.</p>
+<ol>
+  <li>Open TextEdit. Choose Format, then Make Plain Text.</li>
+  <li>Paste this in, changing <code>qwen3.8:27b</code> to <code>gpt-oss:20b</code> if that is your model:
+<pre><code>{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/qwen3.8:27b",
+  "websearch": false,
+  "permissions": [
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "webfetch", "resource": "*", "effect": "ask" },
+    { "action": "external_directory", "resource": "*", "effect": "ask" }
+  ],
+  "policies": [
+    { "action": "provider.use", "resource": "*", "effect": "deny" },
+    { "action": "provider.use", "resource": "ollama", "effect": "allow" }
+  ]
+}</code></pre></li>
+  <li>Choose File, then Save. Name it <code>opencode.json</code>. Press Shift-Command-G, type <code>~/.config/opencode</code>, and press Return to save it in that folder. If TextEdit offers to add <code>.txt</code>, choose to keep <code>.json</code>.</li>
+  <li>Quit opencode and open it again.</li>
+</ol>
+<p>To undo it, move <code>opencode.json</code> to the Trash and reopen opencode.</p>
+</div>
+
+<h2>If something goes wrong</h2>
+<div class="table">
+<table class="stack">
+  <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>After adding the settings file, opencode shows an error or won't start</td><td>The file has a typo, often curly quotes in place of straight ones. Move it to the Trash, then try again, pasting rather than typing.</td></tr>
+    <tr><td>opencode asks permission for every change</td><td>That is the settings file working. Read what it wants to do before you approve it.</td></tr>
+    <tr><td>Your model disappeared from the model menu after adding the file</td><td>Check that Ollama is open, and that the model name in the file matches the one in Ollama exactly.</td></tr>
+    <tr><td>The assistant wants to open a web page you didn't mention</td><td>Decline unless you know why. A file in the project may have told it to.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Sources</h2>
+<ul class="sources">
+  <li>opencode: <a href="https://opencode.ai/docs/permissions/">permissions</a> (what is allowed by default, the <code>.env</code> rule, files outside the project), <a href="https://opencode.ai/docs/policies/">policies</a> (allowing only some providers), <a href="https://opencode.ai/docs/config/">config</a> (where the settings file goes, default model, updates), <a href="https://opencode.ai/docs/websearch/">web search</a>, <a href="https://opencode.ai/docs/tools/">tools</a> (web fetch), <a href="https://opencode.ai/docs/cli/web/">web access</a> (password, localhost only), <a href="https://opencode.ai/terminal">product page</a> (says commands wait for permission).</li>
+  <li>Ollama: <a href="https://docs.ollama.com/faq">FAQ</a> (listens only on your Mac, automatic updates, local-only mode), <a href="https://docs.ollama.com/cloud">cloud models</a> (need an account), <a href="https://ollama.com/privacy">privacy</a> (local prompts aren't seen).</li>
+</ul>
+<p><a href="../">Back to the setup guide</a>. Questions? <a href="mailto:hi@caerjar.com">hi@caerjar.com</a></p>
+</div>
+</main>
+
+<footer><a href="../../../">Caerjar</a><a href="mailto:hi@caerjar.com">hi@caerjar.com</a></footer>
+</div>
+</body>
+</html>

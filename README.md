@@ -8,7 +8,7 @@ Static pages, no build, no script. Shared styles in `assets/site.css`; favicon i
 |---|---|---|
 | Home | `index.html` | Introduction and mission, what we do (Build, Advise, Teach), four featured works (Specsmith, daimon, caer-stack, Earshot), how we work, get in touch (email) |
 | What we do | `offerings/index.html` | Four engagements (anchors #build, #advise, #infrastructure, #teach): who it is for, possible deliverables, related work; rates and scope |
-| Guides | `guides/<slug>/` | Hand-written how-to pages, linked from Teach on the home page and What we do. `local-model/`: the opencode desktop app with a local model through Ollama, no Terminal (checked 2026-11-12) |
+| Guides | `guides/<slug>/` | Hand-written how-to pages, linked from Teach on the home page and What we do. `local-model/`: the opencode desktop app with a local model through Ollama, no Terminal (checked 2026-11-12); `local-model/security/`: what is and isn't protected by default, and an optional settings file that makes opencode ask first and allows only Ollama models (checked 2026-11-13) |
 | Work pages | `work/<slug>/` | One page per work, built by tools/build.py. No Work index: the home page features four works; the others are linked from What we do |
 
 Style: the "Notebook" direction, after Ink & Switch (inkandswitch.com): Newsreader serif, IBM Plex Sans
