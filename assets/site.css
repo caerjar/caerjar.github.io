@@ -188,3 +188,14 @@ header nav a{white-space:nowrap}
   .guide .diff .del{background:rgba(248,81,73,.18)}
   .guide .diff .add{background:rgba(46,160,67,.2)}
 }
+.guide .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:6px}
+.guide .two h3{margin-top:0}
+@media (max-width:640px){.guide .two{grid-template-columns:1fr;gap:6px}}
+.guide .slot{min-height:120px;display:flex;align-items:center;justify-content:center;padding:16px;border:1.5px dashed var(--rule);border-radius:6px}
+.guide .slot figcaption{margin:0;text-align:center}
+.guide details{margin-top:14px;border:1px solid var(--rule);border-radius:6px;background:var(--field);padding:0 20px}
+.guide details[open]{padding-bottom:18px}
+.guide summary{cursor:pointer;padding:14px 0;font-family:var(--sans);font-weight:600;font-size:15px}
+.guide summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.guide details p + ol,.guide details ol + p,.guide details p + p{margin-top:12px}
+.guide details pre{background:var(--bg)}

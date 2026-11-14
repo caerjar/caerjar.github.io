@@ -22,54 +22,65 @@
 <div class="col">
   <p class="small"><a href="../">Run a coding assistant on your own Mac</a>, part 2</p>
   <h1>Keep your local coding assistant safe</h1>
-  <p class="lede">A local model keeps what you type on your Mac. It doesn't stop the assistant from changing files, running commands or reaching the internet on its own. This page covers what is already protected, what isn't, and what to do about it.</p>
+  <p class="lede">A local model keeps what you type on your Mac. It doesn't stop the assistant from changing files, running commands or going online on its own.</p>
   <p class="small">Checked 13 November 2026, for the opencode app (version 2) and the Ollama app on a Mac.</p>
 </div>
 
 <div class="prose col">
-<h2>Already protected</h2>
-<ul>
-  <li><b>Your prompts stay on your Mac</b> while you use a local model. Ollama states that it doesn't see your prompts or data when you run models locally.</li>
-  <li><b>Other devices can't reach Ollama.</b> It only accepts connections from your own Mac.</li>
-  <li><b>opencode asks before reading password files</b> named <code>.env</code>.</li>
-  <li><b>opencode's own web access is password-protected</b> and only accepts connections from your own Mac.</li>
-</ul>
+<div class="aside glance">
+<h2>At a glance</h2>
+<p>Before each session:</p>
+<ol>
+  <li>Take a <a href="../git/">snapshot</a> of your project, or work on a copy.</li>
+  <li>Check that the selected model is under Ollama.</li>
+  <li>Make sure there are no passwords or keys in the folder.</li>
+  <li>If you didn't write the project, ask questions only.</li>
+</ol>
+</div>
 
-<h2>Not protected by default</h2>
+<h2>What's protected</h2>
+<div class="two">
+<div>
+<h3>Already protected</h3>
 <ul>
-  <li><b>opencode changes files and runs commands without asking.</b> Its settings documentation says every action is allowed unless you change that. (Its product page says commands wait for your permission; until you have seen it ask, assume it won't.)</li>
-  <li><b>It can read and change files outside your project folder</b> without asking.</li>
-  <li><b>It can fetch web pages</b>, whichever model you use. The page is fetched by the app, not the model, so a local model doesn't prevent it.</li>
-  <li><b>It can switch to a model in the cloud</b> if one is selected or if no default is set. What you type then goes over the internet.</li>
+  <li>What you type stays on your Mac while you use a local model.</li>
+  <li>Other devices can't reach Ollama.</li>
+  <li>opencode asks before reading password files named <code>.env</code>.</li>
+  <li>opencode's own web access needs a password and only works from your Mac.</li>
 </ul>
+</div>
+<div>
+<h3>Not protected by default</h3>
+<ul>
+  <li>opencode changes files and runs commands without asking.</li>
+  <li>It can read and change files outside your project folder.</li>
+  <li>It can fetch web pages, whichever model you use.</li>
+  <li>It can switch to a cloud model, and then what you type goes over the internet.</li>
+</ul>
+</div>
+</div>
+<p class="small">opencode's product page says commands wait for your permission, but its settings documentation says everything is allowed unless you change it. Until you've seen it ask, assume it won't.</p>
 
 <h2>What to do</h2>
-<p>In order of how much each one protects.</p>
 <ol>
-  <li><b>Work on a copy of your project.</b> Duplicate the folder in Finder before each session, or <a href="../git/">use Git</a>. This is what lets you undo a change you didn't want, whatever else goes wrong.</li>
-  <li><b>Check the model before you type.</b> Open the model menu in opencode and make sure the selected model is under Ollama. Anything else may be a cloud model.</li>
-  <li><b>Don't sign in to Ollama.</b> Ollama's cloud models send your prompts to Ollama's servers and need an Ollama account. Staying signed out means they can't be used by accident.</li>
-  <li><b>Keep passwords and keys out of the project folder.</b> opencode asks before reading <code>.env</code> files, but nothing else. A key in a notes file or a settings file is readable without asking.</li>
-  <li><b>Be careful with projects you didn't write.</b> Files and web pages can contain text written to give the assistant instructions. In a project you downloaded, ask questions only: don't let it change files or run commands until you have read what it plans to do.</li>
-  <li><b>Download only from the official sites</b>, <a href="https://ollama.com/download/mac">ollama.com</a> and <a href="https://opencode.ai/desktop">opencode.ai</a>, and install updates when they arrive. Ollama downloads updates on its own; opencode tells you when one is ready.</li>
-  <li><b>Add plugins and connections to other services only from sources you trust.</b> They run with the same access to your Mac as you have.</li>
-  <li><b>Don't turn on remote access you don't need.</b> Leave Ollama's network settings as they are, and don't send anyone a pairing link from opencode. Both are off by default.</li>
+  <li>Work on a snapshot or a copy, so you can undo any change. <a href="../git/">Part 3</a> shows how.</li>
+  <li>Before you type, open opencode's model menu and check the selected model is under <b>Ollama</b>.</li>
+  <li>Don't sign in to Ollama. Its cloud models need an account, so staying signed out means they can't be used by accident.</li>
+  <li>Keep passwords and keys out of the project folder. opencode only asks before reading <code>.env</code> files.</li>
+  <li>In a project you downloaded, ask questions only. Files and web pages can contain text written to instruct the assistant.</li>
+  <li>Download only from <a href="https://ollama.com/download/mac">ollama.com</a> and <a href="https://opencode.ai/desktop">opencode.ai</a>, and install updates when they arrive.</li>
+  <li>Add plugins and connections to other services only from sources you trust. They can do anything you can.</li>
+  <li>Leave remote access off: don't change Ollama's network settings, and don't send anyone a pairing link from opencode.</li>
 </ol>
-
-<h2>Check before each session</h2>
-<ul>
-  <li>Ollama is open, and the model selected in opencode is under Ollama.</li>
-  <li>You are working on a <a href="../git/">copy</a>.</li>
-  <li>There are no passwords or keys in the folder.</li>
-  <li>If the project isn't yours, you're asking questions only.</li>
-</ul>
+<figure class="slot"><figcaption>Screenshot to come: opencode's model menu, with a model under Ollama selected.</figcaption></figure>
 
 <h2 id="settings-file">Make opencode ask first</h2>
-<div class="aside">
-<p><b>If you are comfortable creating a text file.</b> opencode's app doesn't have a switch for these yet, but one small settings file makes it ask before it changes a file, runs a command, opens a web page or touches anything outside your project. It also allows only Ollama's models, so it can't switch to the cloud, makes your local model the default, and turns off web search.</p>
-<ol>
-  <li>Open TextEdit. Choose Format, then Make Plain Text.</li>
-  <li>Paste this in, changing <code>qwen3.8:27b</code> to <code>gpt-oss:20b</code> if that is your model:
+<p>One small settings file makes opencode ask before it changes a file, runs a command, opens a web page or touches anything outside your project. It also allows only Ollama's models and turns off web search.</p>
+<details>
+  <summary>How to add the settings file</summary>
+  <ol>
+    <li>Open TextEdit. Choose <b>Format</b>, then <b>Make Plain Text</b>.</li>
+    <li>Paste this in. If your model is <code>gpt-oss:20b</code>, change <code>qwen3.8:27b</code> to that.
 <pre><code>{
   "$schema": "https://opencode.ai/config.json",
   "model": "ollama/qwen3.8:27b",
@@ -85,58 +96,57 @@
     { "action": "provider.use", "resource": "ollama", "effect": "allow" }
   ]
 }</code></pre></li>
-  <li>Choose File, then Save. Name it <code>opencode.json</code>. Press Shift-Command-G, type <code>~/.config/opencode</code>, and press Return to save it in that folder. If TextEdit offers to add <code>.txt</code>, choose to keep <code>.json</code>.</li>
-  <li>Quit opencode and open it again.</li>
-</ol>
-<p>To undo it, move <code>opencode.json</code> to the Trash and reopen opencode.</p>
-</div>
+    <li>Choose <b>File</b>, then <b>Save</b>. Name it <code>opencode.json</code>.</li>
+    <li>Press Shift-Command-G, type <code>~/.config/opencode</code> and press Return. Click <b>Save</b>. If TextEdit offers to add <code>.txt</code>, keep <code>.json</code>.</li>
+    <li>Quit opencode and open it again.</li>
+  </ol>
+  <p>To undo it, move <code>opencode.json</code> to the Trash and reopen opencode.</p>
+</details>
 
 <h2 id="network">Check that nothing leaves your Mac</h2>
-<p>Everything above relies on opencode and Ollama following their own settings. These three steps let you check it, or enforce it from outside both apps. Your Mac's built-in firewall (System Settings, Network, Firewall) only blocks connections coming in, and both apps already refuse those, so it doesn't help here.</p>
-
-<h3>1. Turn off Wi-Fi and try it</h3>
-<p>The simplest check, and it needs nothing installed.</p>
+<p>The simplest check needs nothing installed:</p>
 <ol>
   <li>Open Ollama and opencode, and select your model under Ollama.</li>
-  <li>Turn off Wi-Fi from the menu bar (and unplug the network cable, if you use one).</li>
+  <li>Turn off Wi-Fi from the menu bar, and unplug any network cable.</li>
   <li>Ask opencode a question about your project.</li>
 </ol>
-<p>If it answers, the model is running on your Mac. If it fails, check that the selected model is under Ollama. Turn Wi-Fi back on when you're done.</p>
-
-<h3>2. Turn off Ollama's cloud features</h3>
-<p>Ollama can run in a local-only mode with its cloud models and web search switched off, so nothing can be sent to Ollama's servers, even by mistake. It takes one small file, made the same way as <a href="#settings-file">the opencode settings file</a>.</p>
-<div class="aside">
-<ol>
-  <li>Open TextEdit. Choose Format, then Make Plain Text.</li>
-  <li>Paste this in:
+<p>If it answers, the model is running on your Mac. Turn Wi-Fi back on when you're done.</p>
+<details>
+  <summary>Turn off Ollama's cloud features</summary>
+  <p>Ollama can run with its cloud models and web search switched off, so nothing can go to Ollama's servers, even by mistake.</p>
+  <ol>
+    <li>Open TextEdit. Choose <b>Format</b>, then <b>Make Plain Text</b>.</li>
+    <li>Paste this in:
 <pre><code>{ "disable_ollama_cloud": true }</code></pre></li>
-  <li>Choose File, then Save. Name it <code>server.json</code>. Press Shift-Command-G, type <code>~/.ollama</code>, and press Return to save it in that folder. If TextEdit offers to add <code>.txt</code>, choose to keep <code>.json</code>. If a <code>server.json</code> is already there, add the line to it instead of replacing it.</li>
-  <li>Quit Ollama and open it again.</li>
-</ol>
-<p>Your downloaded models keep working. To undo it, move <code>server.json</code> to the Trash and reopen Ollama.</p>
-</div>
-
-<h3>3. Watch outgoing connections with LuLu (optional)</h3>
-<p>For people who want proof. <a href="https://objective-see.org/products/lulu.html">LuLu</a> is a free, open-source firewall for outgoing connections from Objective-See. It works outside opencode, so it also catches commands the assistant runs and anything a plugin does. The cost is that it asks about apps you haven't decided on yet, so expect a few questions in the first days.</p>
-<ol>
-  <li>Download LuLu from <a href="https://objective-see.org/products/lulu.html">objective-see.org/products/lulu.html</a>, open the file, and drag LuLu into Applications.</li>
-  <li>Open LuLu. It asks you to approve it in System Settings: click Open System Settings, turn LuLu on, enter your password, and click Allow.</li>
-  <li>During setup it offers to allow Apple programs and the programs already installed. That's a sensible choice, but it includes opencode and Ollama, so do the next step too.</li>
-  <li>In LuLu's rules, set opencode to block, applied to opencode and the programs it starts. Turn on LuLu's option to allow traffic that stays on your Mac, since opencode reaches Ollama that way.</li>
-  <li>Leave Ollama allowed, so it can download models and updates.</li>
-</ol>
-<p>When a new program tries to connect, LuLu shows a window with Allow and Block. If it names something you didn't expect while the assistant is working, block it. To remove LuLu, use Uninstall in its menu bar menu.</p>
+    <li>Choose <b>File</b>, then <b>Save</b>. Name it <code>server.json</code>.</li>
+    <li>Press Shift-Command-G, type <code>~/.ollama</code> and press Return. Click <b>Save</b>. If a <code>server.json</code> is already there, add the line to it instead.</li>
+    <li>Quit Ollama and open it again.</li>
+  </ol>
+  <p>Your downloaded models keep working. To undo it, move <code>server.json</code> to the Trash and reopen Ollama.</p>
+</details>
+<details>
+  <summary>Watch outgoing connections with LuLu</summary>
+  <p><a href="https://objective-see.org/products/lulu.html">LuLu</a> is a free, open-source firewall for outgoing connections. It works outside opencode, so it also catches commands the assistant runs. Expect a few questions about other apps in the first days. Your Mac's built-in firewall only blocks incoming connections, so it doesn't help here.</p>
+  <ol>
+    <li>Download LuLu from <a href="https://objective-see.org/products/lulu.html">objective-see.org</a>, open the file, and drag LuLu into Applications.</li>
+    <li>Open LuLu. Click <b>Open System Settings</b>, turn LuLu on, enter your password, and click <b>Allow</b>.</li>
+    <li>During setup it offers to allow Apple programs and those already installed. That includes opencode and Ollama, so do the next step too.</li>
+    <li>In LuLu's rules, set opencode to block, applied to opencode and the programs it starts. Turn on LuLu's option to allow traffic that stays on your Mac, since opencode reaches Ollama that way.</li>
+    <li>Leave Ollama allowed, so it can download models and updates.</li>
+  </ol>
+  <p>When a program tries to connect, LuLu asks you to <b>Allow</b> or <b>Block</b>. If it names something you didn't expect while the assistant is working, block it. To remove LuLu, use <b>Uninstall</b> in its menu bar menu.</p>
+</details>
 
 <h2>If something goes wrong</h2>
 <div class="table">
 <table class="stack">
   <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
   <tbody>
-    <tr><td>After adding the settings file, opencode shows an error or won't start</td><td>The file has a typo, often curly quotes in place of straight ones. Move it to the Trash, then try again, pasting rather than typing.</td></tr>
-    <tr><td>opencode asks permission for every change</td><td>That is the settings file working. Read what it wants to do before you approve it.</td></tr>
-    <tr><td>Your model disappeared from the model menu after adding the file</td><td>Check that Ollama is open, and that the model name in the file matches the one in Ollama exactly.</td></tr>
-    <tr><td>opencode stops answering after you block it in LuLu</td><td>Its connection to Ollama is being blocked. Turn on LuLu's option to allow traffic that stays on your Mac, or remove the opencode rule.</td></tr>
-    <tr><td>With Wi-Fi off, opencode won't answer at all</td><td>Check that the selected model is under Ollama and that Ollama is open. If both are right, write to us at the address below.</td></tr>
+    <tr><td>opencode shows an error or won't start after you add the settings file</td><td>The file has a typo, often curly quotes. Move it to the Trash and try again, pasting rather than typing.</td></tr>
+    <tr><td>opencode asks permission for every change</td><td>That's the settings file working. Read what it wants to do before you approve it.</td></tr>
+    <tr><td>Your model disappeared from the model menu</td><td>Check that Ollama is open and the model name in the file matches Ollama's exactly.</td></tr>
+    <tr><td>opencode stops answering after you block it in LuLu</td><td>Turn on LuLu's option to allow traffic that stays on your Mac, or remove the opencode rule.</td></tr>
+    <tr><td>With Wi-Fi off, opencode won't answer</td><td>Check that Ollama is open and the selected model is under Ollama.</td></tr>
     <tr><td>The assistant wants to open a web page you didn't mention</td><td>Decline unless you know why. A file in the project may have told it to.</td></tr>
   </tbody>
 </table>
@@ -148,7 +158,7 @@
   <li>Ollama: <a href="https://docs.ollama.com/faq">FAQ</a> (listens only on your Mac, automatic updates, turning off cloud features with <code>server.json</code>), <a href="https://docs.ollama.com/cloud">cloud models</a> (need an account), <a href="https://ollama.com/privacy">privacy</a> (local prompts aren't seen).</li>
   <li>LuLu: <a href="https://objective-see.org/products/lulu.html">product page</a> (free and open source, macOS 10.15 or newer, install and approval, alerts, uninstall) and <a href="https://github.com/objective-see/LuLu/releases">release notes</a> (allowing traffic that stays on your Mac, rules that cover the programs an app starts).</li>
 </ul>
-<p><a href="../">Back to the setup guide</a>. Questions? <a href="mailto:hi@caerjar.com">hi@caerjar.com</a></p>
+<p><a href="../">Back to the setup guide</a>. Part 3: <a href="../git/">Keep a history of your project</a>. Questions? <a href="mailto:hi@caerjar.com">hi@caerjar.com</a></p>
 </div>
 </main>
 

@@ -21,93 +21,103 @@
 <main class="work guide">
 <div class="col">
   <h1>Run a coding assistant on your own Mac</h1>
-  <p class="lede">This sets up opencode, a free coding assistant app, with a model that runs entirely on your Mac through Ollama. Nothing you type leaves your computer, there is no subscription, and you never need the Terminal.</p>
-  <p class="small">Checked 12 November 2026. Apps and models change every few weeks; recheck the model choice if you read this much later.</p>
-  <p class="small">Part 2: <a href="security/">Keep your local coding assistant safe</a></p>
-  <p class="small">Part 3: <a href="git/">Keep a history of your project</a></p>
+  <p class="lede">Set up opencode, a free coding assistant app, with a model that runs on your Mac through Ollama. Nothing you type leaves your computer, and you never need the Terminal.</p>
+  <p class="small">Checked 12 November 2026. Part 2: <a href="security/">Keep your local coding assistant safe</a>. Part 3: <a href="git/">Keep a history of your project</a>.</p>
 </div>
 
 <div class="prose col">
+<div class="aside glance">
+<h2>At a glance</h2>
+<p>About 30 minutes, most of it waiting for a download:</p>
+<ol>
+  <li>Install Ollama, the app that runs the model.</li>
+  <li>Download a model that fits your Mac's memory.</li>
+  <li>Install opencode.</li>
+  <li>Open your project in opencode and choose the model.</li>
+  <li>Ask for one small thing.</li>
+</ol>
+</div>
+
 <h2>What you need</h2>
 <ul>
-  <li>A Mac with an Apple chip (M1 or newer) running macOS 14 Sonoma or newer. Click the Apple menu, then About This Mac, to check both and to see your memory.</li>
-  <li>About 20 GB of free disk space for the model.</li>
-  <li>Around 30 minutes, most of it waiting for the download.</li>
+  <li>A Mac with an Apple chip (M1 or newer) and macOS 14 Sonoma or newer.</li>
+  <li>About 20 GB of free disk space.</li>
 </ul>
-<p>The strongest open-weight models are far too large for a laptop, so this guide picks the strongest one that fits your memory. A local model is slower and makes more mistakes than a paid cloud model. Expect it to handle small, clear tasks well and to struggle with large ones.</p>
+<p>To check your chip, macOS and memory, open the Apple menu and choose <b>About This Mac</b>.</p>
 
-<h2>Step 1: Install Ollama</h2>
-<p>Ollama is the app that runs the model on your Mac.</p>
+<h2>1. Install Ollama</h2>
 <ol>
-  <li>Go to <a href="https://ollama.com/download/mac">ollama.com/download/mac</a> and click Download.</li>
-  <li>Open the downloaded file and drag Ollama into your Applications folder.</li>
-  <li>Open Ollama from Applications. If your Mac asks whether you are sure you want to open it, click Open. If Ollama asks to install its command-line tool, you can say yes; this guide doesn't use it.</li>
+  <li>Go to <a href="https://ollama.com/download/mac">ollama.com/download/mac</a> and click <b>Download</b>.</li>
+  <li>Open the downloaded file and drag Ollama into Applications.</li>
+  <li>Open Ollama. If your Mac asks whether you're sure, click <b>Open</b>.</li>
 </ol>
+<p>If Ollama offers to install its command-line tool, you can say yes. This guide doesn't use it.</p>
 
-<h2>Step 2: Download a model and give it room to think</h2>
-<p>Pick the model that matches your Mac's memory:</p>
+<h2>2. Download a model</h2>
+<p>Pick the model for your Mac's memory:</p>
 <div class="table">
 <table>
-  <thead><tr><th>Your Mac's memory</th><th>Model to choose</th><th>Download</th></tr></thead>
+  <thead><tr><th>Your Mac's memory</th><th>Model</th><th>Download</th></tr></thead>
   <tbody>
-    <tr><td>32 GB or more</td><td><b>qwen3.8:27b</b> (recommended)</td><td>18 GB</td></tr>
-    <tr><td>16 to 24 GB</td><td><b>gpt-oss:20b</b></td><td>14 GB</td></tr>
-    <tr><td>8 GB</td><td colspan="2">No local model works well; see the note below</td></tr>
+    <tr><td>32 GB or more</td><td>qwen3.8:27b</td><td>18 GB</td></tr>
+    <tr><td>16 to 24 GB</td><td>gpt-oss:20b</td><td>14 GB</td></tr>
+    <tr><td>8 GB</td><td colspan="2">None works well; see below</td></tr>
   </tbody>
 </table>
 </div>
 <ol>
-  <li>In the Ollama window, open the model menu next to the message box and choose your model from the table.</li>
-  <li>Type <i>hello</i> and send it. Ollama downloads the model first, which takes a while, then answers. Once it answers, the model is on your Mac.</li>
-  <li>Open Ollama's Settings and move the context length slider to 64k. opencode needs at least that much working memory, and Ollama's default on most laptops is smaller. Then quit Ollama and open it again.</li>
+  <li>In the Ollama window, open the model menu next to the message box and choose your model.</li>
+  <li>Type <i>hello</i> and send it. Ollama downloads the model, then answers.</li>
 </ol>
-<p>Both models can use tools, which opencode needs to read and edit files. The memory figures are estimates, not official requirements. On a 16 GB Mac the 14 GB model leaves little room for anything else, so close other apps and expect it to be slow.</p>
-<p><b>If your Mac has 8 GB:</b> Ollama also offers hosted versions of large open-weight models, marked "cloud" at <a href="https://ollama.com/search?c=cloud">ollama.com/search?c=cloud</a>. They are much stronger, but your prompts are sent to Ollama's servers, so they are not private the way a local model is.</p>
+<figure class="slot"><figcaption>Screenshot to come: the Ollama window with the model menu open.</figcaption></figure>
+<p>opencode needs more working memory than Ollama gives by default:</p>
+<ol start="3">
+  <li>Open Ollama's <b>Settings</b> and move the context length slider to <b>64k</b>.</li>
+  <li>Quit Ollama and open it again.</li>
+</ol>
+<figure class="slot"><figcaption>Screenshot to come: Ollama's Settings with the context length slider at 64k.</figcaption></figure>
+<details>
+  <summary>About memory, and what to do with 8 GB</summary>
+  <p>The memory figures are estimates, not official requirements. On a 16 GB Mac the 14 GB model leaves little room, so close other apps and expect it to be slow.</p>
+  <p>With 8 GB, Ollama's hosted "cloud" models at <a href="https://ollama.com/search?c=cloud">ollama.com/search?c=cloud</a> are much stronger, but your prompts go to Ollama's servers, so they aren't private.</p>
+</details>
 
-<h2>Step 3: Install opencode</h2>
+<h2>3. Install opencode</h2>
 <ol>
-  <li>Download the opencode app for Apple chips: <a href="https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-arm64.dmg">opencode for Mac (Apple chip)</a>. The download page is <a href="https://opencode.ai/desktop">opencode.ai/desktop</a>.</li>
-  <li>Open the downloaded file and drag opencode into your Applications folder.</li>
-  <li>Open opencode from Applications. If your Mac asks whether you are sure, click Open.</li>
+  <li>Download <a href="https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-arm64.dmg">opencode for Mac (Apple chip)</a>. The download page is <a href="https://opencode.ai/desktop">opencode.ai/desktop</a>.</li>
+  <li>Open the downloaded file and drag opencode into Applications.</li>
+  <li>Open opencode. If your Mac asks whether you're sure, click <b>Open</b>.</li>
 </ol>
 
-<h2>Step 4: Open your project and choose your local model</h2>
-<p><b>Before you start, make a copy of your project folder,</b> for example by duplicating it in Finder, or, better, keep a history of it: <a href="git/">Keep a history of your project</a>. opencode changes files, and the copy or history is how you undo a change you don't want.</p>
+<h2>4. Open your project and choose the model</h2>
+<p>opencode changes files without asking, so first make a copy of your project folder in Finder, or better, <a href="git/">keep a history of it</a>.</p>
 <ol>
   <li>Make sure Ollama is open.</li>
-  <li>In opencode, open the folder of the project you want help with.</li>
-  <li>Open the model menu and choose your model from the Ollama section, for example <b>qwen3.8:27b</b>. opencode finds Ollama on its own, so there is no account to connect.</li>
+  <li>In opencode, open your project folder.</li>
+  <li>Open the model menu and choose your model from the <b>Ollama</b> section, for example <b>qwen3.8:27b</b>.</li>
 </ol>
-<p><b>Check the model every time you start.</b> opencode can also use models in the cloud, and if one of those is selected, what you type is sent over the internet. If the selected model isn't under Ollama, switch it before you type anything.</p>
+<figure class="slot"><figcaption>Screenshot to come: opencode's model menu with the Ollama section.</figcaption></figure>
+<p>Check the model every time you start. If the selected model isn't under Ollama, what you type may go over the internet. <a href="security/">Part 2</a> covers this and what else opencode does without asking.</p>
 
-<p>Before you use it on real work, read <a href="security/">Keep your local coding assistant safe</a>. It covers what opencode does without asking and how to make it ask first.</p>
-
-<h2>Step 5: Use it</h2>
-<p>Type what you want in plain English and send it. opencode reads the files in your project folder and works on them. Good first requests:</p>
+<h2>5. Use it</h2>
+<p>Type what you want in plain English. Good first requests:</p>
 <ul>
   <li>Explain what this project does and how its files fit together.</li>
   <li>Where is the code that reads the settings file?</li>
   <li>Describe how you would add a dark mode. Don't change any files yet.</li>
 </ul>
-<p>Habits that help with a local model:</p>
-<ul>
-  <li>Ask for one small thing at a time.</li>
-  <li>Name the file if you know it.</li>
-  <li>Ask for a plan first, read it, then say "go ahead".</li>
-</ul>
-<p>The first answer is slow because the model has to load into memory; later answers are faster.</p>
+<p>A local model does best with one small thing at a time. Name the file if you know it, and ask for a plan before you say "go ahead". The first answer is slow while the model loads.</p>
 
 <h2 id="trouble">If something goes wrong</h2>
 <div class="table">
 <table class="stack">
   <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
   <tbody>
-    <tr><td>Your model isn't in opencode's model menu</td><td>opencode only sees Ollama while Ollama is open. Open Ollama, then quit and reopen opencode. If the model still isn't there, check in the Ollama window that it downloaded (Step 2).</td></tr>
+    <tr><td>Your model isn't in opencode's model menu</td><td>Open Ollama, then quit and reopen opencode. If it's still missing, check in Ollama that the download finished.</td></tr>
     <tr><td>Cannot connect to Ollama</td><td>Ollama isn't running. Open it from Applications.</td></tr>
-    <tr><td>The model forgets what you said, or stops halfway through a task</td><td>The context length is too small. Set it to 64k in Ollama's Settings (Step 2) and reopen Ollama.</td></tr>
-    <tr><td>Very slow, or the Mac stops responding</td><td>The model is too big for your memory. Close other apps, or switch to the smaller model in Step 2.</td></tr>
-    <tr><td>It answers in text but never changes files</td><td>The model can't use tools. Use one of the models in Step 2.</td></tr>
-    <tr><td>You aren't sure which model is answering</td><td>Open the model menu in opencode and check that the selected model is under Ollama.</td></tr>
+    <tr><td>The model forgets what you said, or stops halfway</td><td>Set the context length to 64k in Ollama's Settings (step 2) and reopen Ollama.</td></tr>
+    <tr><td>Very slow, or the Mac stops responding</td><td>The model is too big for your memory. Close other apps, or use the smaller model.</td></tr>
+    <tr><td>It answers but never changes files</td><td>The model can't use tools. Use one of the models in step 2.</td></tr>
   </tbody>
 </table>
 </div>
