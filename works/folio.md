@@ -6,7 +6,7 @@ medium = "software / files / archive"
 
 [[images]]
 src = "assets/img/folio-shot.jpg"
-caption = "The plan review on an 11-file demo folder: 7 files would move, 1 redundant copy, each group with keep or refile."
+caption = "The plan review on an 11-file demo folder: 5 files would move, 1 redundant copy, each group with keep or refile."
 
 [[side]]
 label = "Reads"
