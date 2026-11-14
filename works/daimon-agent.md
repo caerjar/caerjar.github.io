@@ -19,7 +19,7 @@ value = "a terminal, a local browser tab, a sealed container"
 [[links]]
 label = "Repository: private"
 +++
-A small coding agent that writes and edits code, runs your tests and reads your repository without leaving your computer: no keys, no network, no telemetry. It is one loop, written to be read and changed, with a fifth of its lines given to comments explaining why.
+A small coding agent that writes and edits code, runs your tests and reads your repository without leaving your computer: no keys, no network, no telemetry.
 
 ## The loop
 
