@@ -168,3 +168,23 @@ header nav a{white-space:nowrap}
 .guide .aside p + ol,.guide .aside ol + p{margin-top:12px}
 .guide .aside pre{background:var(--bg)}
 .guide .prose h3{font-weight:500;font-size:20px;margin:26px 0 6px}
+.guide figure{margin-top:14px}
+.guide figure img{display:block;max-width:100%;height:auto;border:1px solid var(--rule);border-radius:6px}
+.guide figcaption{font-size:16px;color:var(--soft);margin-top:6px;flex-basis:100%}
+.guide figure + ol,.guide figure + p,.guide figure + ul{margin-top:14px}
+.guide .pair{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.guide .pair img{min-width:0}
+.guide .glance{margin-top:0}
+.guide .glance h2{font-size:24px;margin:0 0 4px}
+.guide .glance li + li{margin-top:4px}
+.guide .diff{margin-top:12px;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--field);font-family:ui-monospace,Menlo,monospace;font-size:15px;line-height:1.7}
+.guide .diff > div{display:grid;grid-template-columns:2.2em 1fr;padding-right:10px}
+.guide .diff > div > span:first-child{text-align:center;font-weight:600}
+.guide .diff .del{background:#ffebe9}
+.guide .diff .add{background:#dafbe1}
+.guide .diff + .small{margin-top:8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-color-scheme:dark){
+  .guide .diff .del{background:rgba(248,81,73,.18)}
+  .guide .diff .add{background:rgba(46,160,67,.2)}
+}

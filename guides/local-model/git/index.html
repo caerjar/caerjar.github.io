@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Keep a history of your project · Caerjar</title>
+<meta name="description" content="Use the free GitHub Desktop app to see exactly what your coding assistant changed, keep what you want and throw away the rest. No Terminal." />
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..600&family=IBM+Plex+Sans:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../../assets/site.css" />
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="../../../"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="9"/><circle cx="11" cy="11" r="3" fill="currentColor"/></svg>Caerjar</a>
+  <nav aria-label="Pages"><a href="../../../offerings/">What we do</a><a href="../../../#selected-work">Selected work</a><a href="../../../#write">Get in touch</a></nav>
+</header>
+
+<main class="work guide">
+<div class="col">
+  <p class="small"><a href="../">Run a coding assistant on your own Mac</a>, part 3</p>
+  <h1>Keep a history of your project</h1>
+  <p class="lede">A free app keeps a history of your project folder, so you can see what the assistant changed, keep the good parts and throw away the rest.</p>
+  <p class="small">Checked 13 November 2026, for GitHub Desktop 3.6 on a Mac.</p>
+</div>
+
+<div class="prose col">
+<div class="aside glance">
+<h2>At a glance</h2>
+<p>Around every session with the assistant:</p>
+<ol>
+  <li>Snapshot: save a copy of the project as it is now.</li>
+  <li>Work with the assistant: let opencode change files as usual.</li>
+  <li>Read the changes: the app shows every line it added or removed.</li>
+  <li>Keep or throw away: save what you want as a new snapshot, and throw away the rest.</li>
+</ol>
+</div>
+
+<h2>Why</h2>
+<p>opencode changes files in your project without asking. A folder of copies called "project copy 3" lets you go back, but it doesn't tell you what changed.</p>
+<p>With a history you can see exactly what the assistant changed, line by line. You can keep the good changes, throw away the bad ones, and go back to any earlier point.</p>
+<p>The cost is one more app and a few minutes to learn it. Everything stays on your Mac.</p>
+
+<h2>The app</h2>
+<p>Use <a href="https://desktop.github.com/">GitHub Desktop</a>. It's free, it works without an account, and it needs nothing else installed.</p>
+
+<h2>Set it up once</h2>
+<ol>
+  <li>Go to <a href="https://desktop.github.com/">desktop.github.com</a> and click <b>Download for macOS (Apple Silicon)</b>.</li>
+  <li>In your Downloads folder, double-click the GitHub Desktop zip file. Move <b>GitHub Desktop</b> into Applications and open it.</li>
+  <li>On the welcome screen, click <b>Skip this step</b>. You only need a GitHub account to publish, which this guide doesn't do.</li>
+</ol>
+<figure>
+  <img src="img/welcome.png" width="536" height="400" alt="The GitHub Desktop welcome screen: two sign-in buttons, a link to create an account, and the Skip this step link at the bottom." />
+  <figcaption>Skip this step is the grey link at the bottom.</figcaption>
+</figure>
+<ol start="4">
+  <li>On <b>Configure Git</b>, type a name and email, then click <b>Finish</b>. They label your snapshots and stay on your Mac unless you publish.</li>
+  <li>Click <b>Add an Existing Repository from your Local Drive…</b>, then <b>Choose…</b>, pick your project folder, and click <b>Add Repository</b>. You can also drag the folder onto the window.</li>
+</ol>
+<figure>
+  <img src="img/add-folder.png" width="398" height="243" alt="The Add Local Repository window with a project folder chosen and a red message: this directory does not appear to be a Git repository, would you like to create a repository here instead." />
+  <figcaption>A folder with no history yet. Click the link, create a repository.</figcaption>
+</figure>
+<ol start="6">
+  <li>The app says the folder isn't a Git repository yet. A repository is the app's word for a folder whose history it keeps. Click <b>create a repository</b>.</li>
+  <li>Leave <b>Initialize this repository with a README</b> unticked and <b>Git Ignore</b> and <b>License</b> on None, so none of your files are replaced. Click <b>Create Repository</b>.</li>
+</ol>
+<figure>
+  <img src="img/create.png" width="398" height="490" alt="The Create a New Repository window: Name, Local Path, Description, an unticked README box, Git Ignore set to None, License set to None, and the Create Repository button." />
+  <figcaption>Change nothing here except the name, if you like.</figcaption>
+</figure>
+<p>The app saves your first snapshot by itself, called "Initial commit". Setup is done.</p>
+
+<h2>Each session</h2>
+
+<h3>1. Snapshot</h3>
+<p>Before you open opencode, look at the <b>Changes</b> tab in GitHub Desktop. If it says <b>No local changes</b>, you're ready. If it lists files, save them first, as in step 4, so the assistant's work starts from a clean point.</p>
+
+<h3>2. Work with the assistant</h3>
+<p>Use opencode as usual. Leave GitHub Desktop open. When you switch back to it, it lists the files that changed.</p>
+
+<h3>3. Read the changes</h3>
+<p>Changes are what's different since the last snapshot. Click each file in the <b>Changes</b> tab to see them.</p>
+<figure class="pair">
+  <img src="img/changes-list.png" width="250" height="354" alt="The Changes tab listing two changed files, index.html and style.css, with a summary typed in the Summary box and the button Commit 2 files to main." />
+  <img src="img/changes-diff.png" width="434" height="330" alt="The changes to index.html: a line with the date 6 June marked with a minus sign, the same line with 13 June marked with a plus sign, and a new line Carrot cake marked with a plus sign." />
+  <figcaption>The changed files and the box for your note, then the changes in the selected file.</figcaption>
+</figure>
+<p>A change looks like this:</p>
+<div class="diff" role="group" aria-label="Example of a change">
+  <div><span aria-hidden="true"> </span><span># Bake sale</span></div>
+  <div class="del"><span aria-hidden="true">−</span><span><span class="vh">Removed: </span>Date: Saturday 6 June</span></div>
+  <div class="add"><span aria-hidden="true">+</span><span><span class="vh">Added: </span>Date: Saturday 13 June</span></div>
+</div>
+<p class="small">A line starting with <code>−</code> was removed, and a line starting with <code>+</code> was added. The app also shades removed lines red and added lines green. A changed line shows up as one of each.</p>
+
+<h3>4. Keep or throw away</h3>
+<p>To keep everything, type a short note in <b>Summary</b>, such as "New date and carrot cake", and click the blue button below it. The app calls a snapshot a commit, so the button reads <b>Commit 2 files to main</b>, with your number of files.</p>
+<p>To throw away a file's changes, right-click the file, choose <b>Discard Changes…</b> and confirm. To throw away everything, choose <b>Discard All Changes…</b> from the same menu.</p>
+<figure>
+  <img src="img/discard.png" width="421" height="268" alt="The Confirm Discard Changes window, asking whether to discard all changes to index.html, noting that changes can be restored from the Trash, with Cancel and Discard Changes buttons." />
+  <figcaption>The app moves discarded changes to the Trash, not straight to deletion.</figcaption>
+</figure>
+<p>To keep only some files, untick the others in the list, commit, then discard what's left.</p>
+
+<h2>Go back to an earlier snapshot</h2>
+<p>Click the <b>History</b> tab to see every snapshot, newest first, with its note.</p>
+<figure>
+  <img src="img/history.png" width="250" height="168" alt="The History tab listing two snapshots by the demo author Sam Rivera: New date and carrot cake, just now, and Initial commit, 2 minutes ago." />
+  <figcaption>Each snapshot shows its note, who made it and when.</figcaption>
+</figure>
+<ul>
+  <li>To undo the latest snapshot but keep its changes, click <b>Undo</b> at the bottom of the <b>Changes</b> tab.</li>
+  <li>To cancel an older snapshot, right-click it in <b>History</b> and choose <b>Revert Changes in Commit</b>. This adds a new snapshot that reverses it, so nothing is lost.</li>
+</ul>
+
+<h2>opencode's own undo</h2>
+<p>opencode can take back its last reply and the file changes that came with it: type <code>/undo</code> in the message box, and <code>/redo</code> to bring it back. It restores files only once the folder has a history, and only one reply at a time. Your snapshots are labelled, browsable and stay until you remove them.</p>
+
+<h2>Keep passwords out of the history</h2>
+<p>A file saved in a snapshot stays in the history, even if you delete it later. Keep passwords and keys out of the project folder, as <a href="../security/">part 2</a> says.</p>
+<p>To stop the app tracking a file, right-click it in the <b>Changes</b> tab and choose <b>Ignore File (Add to .gitignore)</b>. Commit the change it makes to <code>.gitignore</code>. To see or edit the list later, choose Repository, then <b>Repository Settings…</b>, then <b>Ignored Files</b>.</p>
+
+<h2>Publishing</h2>
+<p>You don't need to publish at all. The toolbar shows <b>Publish repository</b>, which copies the history to GitHub's website and needs an account. If you ever use it, keep <b>Keep this code private</b> ticked, and remember that the copy includes every old version of every file.</p>
+
+<h2>It isn't a backup</h2>
+<p>The history lives inside the project folder, so if the Mac or the folder is lost, so is the history. For backups, use <a href="https://support.apple.com/en-us/104984">Time Machine</a>.</p>
+
+<h2>If something goes wrong</h2>
+<div class="table">
+<table class="stack">
+  <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>"This directory does not appear to be a Git repository"</td><td>The folder has no history yet. Click <b>create a repository</b> in the same message (setup step 6).</td></tr>
+    <tr><td>Hundreds of changed files</td><td>These are usually files the project downloads or generates, often in one folder. Right-click one, choose <b>Ignore Folder (Add to .gitignore)</b> and pick the folder, then commit.</td></tr>
+    <tr><td>You discarded something by mistake</td><td>Look in the Trash. The app saves discarded changes there in a dated file until you empty it.</td></tr>
+    <tr><td>The app asks you to sign in</td><td>You don't need to unless you publish. Click <b>Skip this step</b> or <b>Cancel</b>.</td></tr>
+    <tr><td>The app suggests publishing</td><td>You can ignore it. Your history works on your Mac without it.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Sources</h2>
+<ul class="sources">
+  <li>GitHub Desktop docs: <a href="https://docs.github.com/en/desktop/installing-and-authenticating-to-github-desktop/installing-github-desktop">installing</a> (download, macOS 12 or newer), <a href="https://docs.github.com/en/desktop/adding-and-cloning-repositories/adding-a-repository-from-your-local-computer-to-github-desktop">adding a folder</a>, <a href="https://docs.github.com/en/desktop/making-changes-in-a-branch/committing-and-reviewing-changes-to-your-project-in-github-desktop">committing and discarding</a> (Summary, Trash), <a href="https://docs.github.com/en/desktop/managing-commits/undoing-a-commit-in-github-desktop">undo</a>, <a href="https://docs.github.com/en/desktop/managing-commits/reverting-a-commit-in-github-desktop">revert</a>. Labels with no docs page (ignoring files, publishing, the not-a-repository message) are from the app itself, <a href="https://github.com/desktop/desktop">github.com/desktop/desktop</a>.</li>
+  <li>opencode: <a href="https://opencode.ai/docs/snapshots/">snapshots</a> (files are restored only inside a history) and <a href="https://opencode.ai/docs/cli/tui">commands</a> (<code>/undo</code>, <code>/redo</code>).</li>
+  <li>Apple: <a href="https://support.apple.com/en-us/104984">Back up your Mac with Time Machine</a>.</li>
+  <li>The screenshots show an invented demo project.</li>
+</ul>
+<p><a href="../">Back to the setup guide</a>. Part 2: <a href="../security/">Keep your local coding assistant safe</a>. Questions? <a href="mailto:hi@caerjar.com">hi@caerjar.com</a></p>
+</div>
+</main>
+
+<footer><a href="../../../">Caerjar</a><a href="mailto:hi@caerjar.com">hi@caerjar.com</a></footer>
+</div>
+</body>
+</html>
