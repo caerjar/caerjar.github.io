@@ -22,7 +22,7 @@ import md
 WORKS = [
     "daimon-agent", "local-models", "research-manager",
     "caer-stack",
-    "meridian", "corpusmith",
+    "meridian", "folio",
     "specsmith", "earshot", "training", "fieldkit", "epub-to-pdf", "screenplay-formatter", "drone-cinematographer", "bloomcast",
 ]
 

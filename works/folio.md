@@ -1,11 +1,11 @@
 +++
-title = "Corpusmith"
+title = "Folio"
 sub = "Files a folder tree through a plan you review, and can move it all back"
 year = "2026"
 medium = "software / files / archive"
 
 [[images]]
-src = "assets/img/corpusmith-shot-corpusmith.jpg"
+src = "assets/img/folio-shot.jpg"
 caption = "The plan review on an 11-file demo folder: 7 files would move, 1 redundant copy, each group with keep or refile."
 
 [[side]]
@@ -23,7 +23,7 @@ value = "MIT"
 [[links]]
 label = "Repository: private"
 +++
-Corpusmith reads a directory tree (a Downloads folder, a decade-old document vault, a scanned archive), works out what is redundant and what each file is about, and writes you a plan. Nothing moves until you say so, and everything that moves can be moved back.
+Folio reads a directory tree (a Downloads folder, a decade-old document vault, a scanned archive), works out what is redundant and what each file is about, and writes you a plan. Nothing moves until you say so, and everything that moves can be moved back.
 
 ## Three promises
 
@@ -35,7 +35,7 @@ Corpusmith reads a directory tree (a Downloads folder, a decade-old document vau
 
 The scan is the only stage that opens your files: it reads sizes, hashes, perceptual fingerprints and whatever text can be extracted into an index, and everything after it reads the index, so a plan can be rebuilt as often as you like. Exact duplicates are found first and win over near matches.
 
-To file by subject, Corpusmith first proposes a set of categories drawn from a spread of your own files rather than imposed. You read that draft and freeze it before anything is classified against it, because a plan built on a draft that keeps changing cannot be compared with the next one. Every answer about a file is cached under everything that could change it, so a second run over an unchanged tree asks nothing new.
+To file by subject, Folio first proposes a set of categories drawn from a spread of your own files rather than imposed. You read that draft and freeze it before anything is classified against it, because a plan built on a draft that keeps changing cannot be compared with the next one. Every answer about a file is cached under everything that could change it, so a second run over an unchanged tree asks nothing new.
 
 Files that are the same work rather than the same bytes, such as a Keynote deck and its PDF export, are kept together in a versions/ folder at their destination instead of being treated as duplicates.
 
