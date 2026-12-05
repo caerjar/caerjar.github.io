@@ -6,8 +6,8 @@ Static pages, no build, no script. Shared styles in `assets/site.css`; favicon i
 
 | Page | File | Holds |
 |---|---|---|
-| Home | `index.html` | Introduction and mission, what we do (Archives, Build, Advise, Teach), four featured works (Specsmith, daimon, caer-stack, Earshot), how we work, get in touch (email) |
-| What we do | `offerings/index.html` | Five engagements (anchors #archives, #build, #advise, #infrastructure, #teach), each with an example person, how the work goes, what you leave with, related work and a mailto link with a preset subject; How an engagement runs (#how); Pricing; Get in touch with What to send (#write) |
+| Home | `index.html` | Introduction, mission and Starting points line, what we do (five offerings under Teach, Build, Advise), four featured works (Specsmith, daimon, caer-stack, Earshot), Recent work, Experience (#about), how we work, get in touch (free 30-minute call, email) |
+| What we do | `offerings/index.html` | Five offerings under Teach, Build and Advise (anchors #teach Education, #infrastructure Independent Infrastructure, #archives Living Archives, #build Custom Software, #advise Technical Counsel; group labels #group-teach, #group-build, #group-advise), each with an example person, how the work goes, what you leave with, related work and a mailto link with a preset subject; How an engagement runs (#how); Pricing; Get in touch with What to send (#write) |
 | Guides | `guides/<slug>/` | Hand-written how-to pages, linked from Teach on the home page and What we do. `local-model/`: the opencode desktop app with a local model through Ollama, no Terminal (checked 2026-11-12); `local-model/security/`: what is and isn't protected by default, and an optional settings file that makes opencode ask first and allows only Ollama models (checked 2026-11-13); `local-model/git/`: keeping a history of the project with GitHub Desktop, with screenshots of an invented demo project in `img/` (checked 2026-11-13) |
 | Work pages | `work/<slug>/` | One page per work, built by tools/build.py. No Work index: the home page features four works; the others are linked from What we do |
 
@@ -21,21 +21,20 @@ Copy source: `~/caerjar/drafts/website-and-tenor-2027/caerjar-website.md` (2026-
 ## Content
 
 - **Headline** (Eon's words): "We build technology that expands what people and communities can do for themselves."
-- **Offerings**: four on the home page (Archives, Build, Advise, Teach); five engagements on What we do (Infrastructure sits under Build on the home page). Care (herbal and community health) and commissions (installations, performance,
+- **Offerings** (Eon, 2026-12-05, same as the one-pager): Teach has Education; Build has Independent Infrastructure, Living Archives and Custom Software; Advise has Technical Counsel. The home page and What we do list the same five. Care (herbal and community health) and commissions (installations, performance,
   editions) are not offered for hire on this site; that work stays on the Work page.
 - **Works**: every work listed is a real work with a page on eonmeridian.github.io; its one line is
   copied from that work's `work.md` (`sub:`). Add one by copying an `<li>` in the terrain or offering.
-- **Pricing**: no amounts published. What we do says how it works: fixed price per project, monthly retainer for ongoing advice, day rate for workshops, sliding scale for community groups and mutual aid projects, first 30-minute call free.
+- **Pricing**: no amounts published. What we do says how it works: fixed price per project, monthly retainer for counsel, day rate for private workshops and a per-seat price for open workshops, sliding scale for community groups and mutual aid projects, first 30-minute call free.
 - **Examples**: each engagement opens with an example person, by role and never by name. They are examples, not clients or testimonials, and state no results.
 
-House rules from eonmeridian.github.io apply: no em-dashes, no machine-intelligence vocabulary or
-vendor names, no real name. Exception (Eon, 2026-11-05): this site names "AI agent workflows" as an area of work.
+House rules: no em-dashes, no vendor names (no product or company names of AI vendors), no real name. Plain "AI" is allowed (Eon, 2026-12-05; this replaces the earlier ban on machine-intelligence vocabulary and the "AI agent workflows" exception). No client is named. `tools/build.py` enforces the em-dash and private-name rules on work pages; it does not block "AI".
 Exception (Eon, 2026-11-12): pages under `guides/` may name the tools they set up (opencode, Ollama, model names);
 the em-dash and real-name rules still apply.
 
 ## Preview
 
-    python3 -m http.server 8124 --bind 127.0.0.1    # then open http://localhost:8124/
+    python3 -m http.server 8125 --bind 127.0.0.1    # then open http://localhost:8125/
 
 ## Work pages
 

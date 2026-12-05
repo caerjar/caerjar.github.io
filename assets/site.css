@@ -135,7 +135,8 @@ footer a:hover{text-decoration:underline}
 .featured a{display:inline-block;margin-top:12px;font-family:var(--sans);font-size:15px}
 @media (max-width:860px){.featured{grid-template-columns:1fr;gap:28px}}
 .engagement{max-width:700px;padding-top:56px;scroll-margin-top:16px}
-.engagement h2{margin-bottom:8px}
+.engagement h2,.engagement h3{font-weight:400;font-size:30px;line-height:1.2;margin-bottom:8px}
+.group{font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:48px 0 -24px;scroll-margin-top:16px}
 .engagement p{font-size:18px}
 .engagement .note + p{margin-top:14px}
 .engagement h4{font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:22px 0 6px}
