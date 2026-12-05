@@ -1,7 +1,7 @@
 /* Color bands direction: flat color fields, heavy Inter, black rules (after Small Technology Foundation) */
 :root{
   --bg:#fff; --ink:#111; --soft:#444; --rule:#111; --hair:#cfcfcf; --accent:#111; --field:#f5f5f2;
-  --yellow:#ffd23f; --blue:#3a86ff; --pink:#ff5d73; --bandink:#111;
+  --yellow:#ffe800; --blue:#0078bf; --pink:#ff48b0; --bandink:#111;
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif; --serif:var(--sans);
   color-scheme:light;
 }
@@ -21,7 +21,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 /* full-bleed color fields inside the centered wrap */
 .hero,.gband,h2.group,.band{box-shadow:0 0 0 100vmax var(--band,var(--ink));clip-path:inset(0 -100vmax)}
 .teach{--band:var(--yellow)}
-.build{--band:var(--blue)}
+.build{--band:var(--blue);--bandink:#fff}
 .advise{--band:var(--pink)}
 .gband,h2.group{background:var(--band);color:var(--bandink)}
 .gband a,h2.group a{color:var(--bandink)}
