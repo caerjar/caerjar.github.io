@@ -47,7 +47,7 @@ h2{font-weight:900;font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spac
 /* home hero: black band, white type */
 .hero{--band:#000;background:#000;color:#fff;padding:56px 0 64px;margin-top:0}
 .hero h1{margin-top:0;color:#fff}
-.hero .tagline{font-size:clamp(22px,3vw,30px);font-weight:700;line-height:1.25;max-width:860px;margin-bottom:24px}
+.hero .tagline{font-size:20px;font-weight:400;line-height:1.25;max-width:860px;margin-bottom:24px}
 .hero .lede{color:#fff;max-width:760px}
 .hero a{color:#fff}
 .hero .actions{margin-top:32px}
@@ -90,6 +90,8 @@ h2.group{font-weight:900;font-size:clamp(40px,7vw,72px);line-height:1;letter-spa
 .featured .shot,.featured .tile{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top left;border-bottom:4px solid var(--rule);background:var(--field)}
 .featured .tile{display:flex;align-items:flex-end;padding:16px;font-weight:900;font-size:clamp(28px,3vw,38px);line-height:1;letter-spacing:-.02em;color:var(--bandink);overflow-wrap:anywhere}
 .featured .tile.teach,.featured .tile.build,.featured .tile.advise{background:var(--band)}
+.featured .tile.ink{background:#111;color:#fff}
+.featured h3.tile{margin:0}
 .featured .body{padding:16px 18px 20px;display:flex;flex-direction:column;flex:1}
 .featured h3{font-weight:900;font-size:26px;line-height:1.1;letter-spacing:-.01em;margin-bottom:10px}
 .featured p{font-size:16px;line-height:1.5}
