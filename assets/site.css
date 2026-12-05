@@ -197,3 +197,13 @@ header nav a{white-space:nowrap}
 .guide summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .guide details p + ol,.guide details ol + p,.guide details p + p{margin-top:12px}
 .guide details pre{background:var(--bg)}
+
+/* lists in engagements, steps and contact (2026-12) */
+.engagement ul{padding-left:22px;font-size:18px}
+.engagement li{margin-top:4px}
+.steps{padding-left:22px;font-size:18px}
+.steps li{margin-top:8px}
+ul.steps{list-style:disc}
+h4.send{font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:22px 0 6px}
+.engagement .actions{margin-top:20px}
+#how,#write,#rates-h{scroll-margin-top:16px}
