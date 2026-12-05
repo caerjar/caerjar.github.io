@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..600&family=IBM+Plex+Sans:wght@500;600&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" />
 <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
@@ -19,8 +19,9 @@
 </header>
 
 <main>
-<div class="col">
-  <h1>We build technology that expands what people and communities can do for themselves.</h1>
+<div class="col hero">
+  <h1>Own the technology you depend on.</h1>
+  <p class="tagline">We build technology that expands what people and communities can do for themselves.</p>
   <p class="lede">Caerjar helps values-aligned individuals, organizations and communities own and govern the technology they depend on.</p>
   <p class="lede">Starting points: getting started with AI, software that doesn't fit how you work, an archive no one can search, or moving off big tech platforms.</p>
   <p class="actions"><a href="#write">Discuss a project</a><a href="#selected-work">See our work</a></p>
@@ -28,18 +29,19 @@
 
 <section id="what" aria-labelledby="what-h">
   <h2 id="what-h">What we do</h2>
+  <div class="gband teach">
   <h3 class="group" id="group-teach">Teach</h3>
   <article class="offer" id="teach">
-    <svg viewBox="0 0 84 84" aria-hidden="true"><path d="M42 22c-8-8-22-10-32-8v52c10-2 24 0 32 8 8-8 22-10 32-8V14c-10-2-24 0-32 8z"/><path d="M42 22v52"/><circle class="f" cx="42" cy="22" r="4"/></svg>
     <div>
       <h3>Education</h3>
       <p>Building software with AI. Private workshops (up to 12), open workshops, and one-on-one sessions.</p>
       <p><a href="offerings/#teach">Workshops and what you leave with</a><br /><a href="guides/local-model/">Guide: run a coding assistant on your own Mac</a><br /><a href="guides/local-model/security/">Guide: keep your local coding assistant safe</a></p>
     </div>
   </article>
+  </div>
+  <div class="gband build">
   <h3 class="group" id="group-build">Build</h3>
   <article class="offer" id="infrastructure">
-    <svg viewBox="0 0 84 84" aria-hidden="true"><rect x="12" y="46" width="60" height="26" rx="3"/><circle class="f" cx="24" cy="59" r="3"/><path d="M36 59h28M42 46V30M42 30L22 16M42 30l20-14"/><circle cx="22" cy="14" r="5"/><circle cx="62" cy="14" r="5"/></svg>
     <div>
       <h3>Independent Infrastructure</h3>
       <p>Local AI and self-hosted services. Starts with an assessment, then personal or organizational setups.</p>
@@ -47,7 +49,6 @@
     </div>
   </article>
   <article class="offer" id="archives">
-    <svg viewBox="0 0 84 84" aria-hidden="true"><rect x="12" y="10" width="60" height="20" rx="3"/><rect x="12" y="32" width="60" height="20" rx="3"/><rect x="12" y="54" width="60" height="20" rx="3"/><circle class="f" cx="60" cy="20" r="4"/><path d="M22 20h22M22 42h22M22 64h22"/></svg>
     <div>
       <h3>Living Archives</h3>
       <p>Private, searchable collections. Starts with an assessment, then personal or institutional.</p>
@@ -55,32 +56,33 @@
     </div>
   </article>
   <article class="offer" id="build">
-    <svg viewBox="0 0 84 84" aria-hidden="true"><rect x="10" y="44" width="30" height="30" rx="3"/><rect x="44" y="44" width="30" height="30" rx="3"/><rect x="27" y="10" width="30" height="30" rx="3"/><circle class="f" cx="42" cy="25" r="4"/><path d="M25 59h34"/></svg>
     <div>
       <h3>Custom Software</h3>
       <p>iPhone apps, SaaS replacements, custom workflows and software. Discovery, then an internal tool or MVP (1 to 4 weeks), a private beta (4 to 8 weeks), and ongoing development.</p>
       <p><a href="offerings/#build">Read more</a></p>
     </div>
   </article>
+  </div>
+  <div class="gband advise">
   <h3 class="group" id="group-advise">Advise</h3>
   <article class="offer" id="advise">
-    <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="30"/><circle cx="42" cy="42" r="11"/><circle class="f" cx="42" cy="42" r="4"/><path d="M42 4v12M42 68v12M4 42h12M68 42h12"/></svg>
     <div>
       <h3>Technical Counsel</h3>
       <p>Strategy and engineering leadership. A monthly retainer, or fractional technology leadership.</p>
       <p><a href="offerings/#advise">Read more</a></p>
     </div>
   </article>
+  </div>
   <p class="more"><a href="offerings/">Explore our engagements</a></p>
 </section>
 
 <section id="selected-work" aria-labelledby="work-h">
   <h2 id="work-h">Selected work</h2>
   <ul class="featured">
-    <li><h3>Specsmith</h3><p><b>Specifications with traceable sources.</b> A workflow that transforms conversations, design materials, code, and decisions into specifications whose claims can be traced back to their sources. Demonstrated with a fictional client to preserve confidentiality.</p><a href="work/specsmith/">Read about Specsmith</a></li>
-    <li><h3>Daimon</h3><p><b>A coding agent on your own machine.</b> A local coding agent that operates without API keys, network access, or telemetry. An experiment in what development tools can look like when they are designed for independence.</p><a href="work/daimon-agent/">Read about Daimon</a></li>
-    <li><h3>Caer-stack</h3><p><b>Infrastructure a community can operate itself.</b> A local appliance for archives, shared services, and community tools, designed to remain useful even when internet connectivity is limited or unavailable.</p><a href="work/caer-stack/">Read about Caer-stack</a></li>
-    <li><h3>Earshot</h3><p><b>A speech studio on your own machine.</b> A private environment for working with speech and audio, designed around local processing and control over recordings.</p><a href="work/earshot/">Read about Earshot</a></li>
+    <li><span class="tile teach" aria-hidden="true">Specsmith</span><div class="body"><h3>Specsmith</h3><p><b>Specifications with traceable sources.</b> A workflow that transforms conversations, design materials, code, and decisions into specifications whose claims can be traced back to their sources. Demonstrated with a fictional client to preserve confidentiality.</p><a href="work/specsmith/">Read about Specsmith</a></div></li>
+    <li><img class="shot" src="assets/img/daimon-crop.jpg" alt="A Daimon chat: a question about a script, the file it read, and the answer." /><div class="body"><h3>Daimon</h3><p><b>A coding agent on your own machine.</b> A local coding agent that operates without API keys, network access, or telemetry. An experiment in what development tools can look like when they are designed for independence.</p><a href="work/daimon-agent/">Read about Daimon</a></div></li>
+    <li><span class="tile advise" aria-hidden="true">Caer-stack</span><div class="body"><h3>Caer-stack</h3><p><b>Infrastructure a community can operate itself.</b> A local appliance for archives, shared services, and community tools, designed to remain useful even when internet connectivity is limited or unavailable.</p><a href="work/caer-stack/">Read about Caer-stack</a></div></li>
+    <li><img class="shot" src="assets/img/earshot-crop.png" alt="Earshot Transcribe page with the drop zone for a recording." /><div class="body"><h3>Earshot</h3><p><b>A speech studio on your own machine.</b> A private environment for working with speech and audio, designed around local processing and control over recordings.</p><a href="work/earshot/">Read about Earshot</a></div></li>
   </ul>
 </section>
 
