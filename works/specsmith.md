@@ -5,6 +5,10 @@ sub = "Specifications with traceable sources"
 year = "2026"
 medium = "software / consulting"
 
+[[images]]
+src = "assets/img/specsmith-shot.png"
+caption = "A Specsmith spec with one claim open beside the transcript passage it came from."
+
 [[side]]
 label = "In"
 value = "transcripts, design material, existing code, and recorded decisions"

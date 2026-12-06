@@ -4,6 +4,10 @@ sub = "A kit for making apps over your own research data by describing them in p
 year = "2026"
 medium = "teaching / software / data"
 
+[[images]]
+src = "assets/img/fieldkit-shot.png"
+caption = "Fieldkit with example field notes open and a request to put the sites on a map."
+
 [[side]]
 label = "Runs on"
 value = "Mac, started with a double-click; a Windows launcher is included"

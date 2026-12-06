@@ -6,8 +6,8 @@ medium = "infrastructure / appliance / network"
 card = "assets/img/plate-caer-stack.svg"
 
 [[images]]
-src = "assets/img/caer-stack-plate-caer-stack.svg"
-caption = "Archive, node, mesh: one small box for a room full of people."
+src = "assets/img/caer-stack-shot.png"
+caption = "The Caer-stack home page for an invented boat club, listing its archive, library, maps, calendar, bookings, chat, files, mailing lists and local AI."
 
 [[side]]
 label = "Runs on"

@@ -84,8 +84,9 @@ def build(slug):
     imgs = [(i["src"], i["caption"]) for i in head.get("images", [])]
     imgs += [(i["src"], i["caption"]) for i in head.get("optional_images", [])
              if (base / i["src"]).exists()]
-    own = ROOT / "assets" / "plates" / f"{slug}.svg"  # a plate drawn for this site replaces any other
-    if own.exists():
+    # A plate drawn for this site stands in only when the work has no real image (a screenshot) on disk.
+    own = ROOT / "assets" / "plates" / f"{slug}.svg"
+    if own.exists() and not any((base / s).exists() for s, _ in imgs):
         imgs = [(str(own), imgs[0][1] if imgs else head.get("sub", head["title"]))]
     figs = "\n".join(
         f'  <figure><img src="{image(slug, s, base)}" alt="{esc(c)}" loading="lazy" />'

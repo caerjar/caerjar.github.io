@@ -7,8 +7,8 @@ medium = "software / vault / infrastructure"
 blurb = "A self-hosted, multi-format vault for notes, PDFs, ebooks, audio and video, all searchable."
 
 [[images]]
-src = "assets/img/meridian-plate-meridian.svg"
-caption = "Note, mount, vault: three mounts read as beds."
+src = "assets/img/meridian-shot.png"
+caption = "Meridian with a library of notes, PDFs and an ebook, and a field note open."
 
 [[side]]
 label = "License"
